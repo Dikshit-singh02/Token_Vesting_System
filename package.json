@@ -1,0 +1,26 @@
+{
+  "name": "token_vesting_system",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dikshit-singh02/Token_Vesting_System.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Dikshit-singh02/Token_Vesting_System/issues"
+  },
+  "homepage": "https://github.com/Dikshit-singh02/Token_Vesting_System#readme",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^4.0.4",
+    "@openzeppelin/contracts": "^5.4.0",
+    "hardhat": "^3.1.5"
+  }
+}
