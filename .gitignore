@@ -1,0 +1,36 @@
+# Node modules
+node_modules/
+
+# Hardhat files
+artifacts/
+cache/
+typechain/
+coverage/
+coverage.json
+
+# Environment files
+.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# React build
+frontend/build/
+
+# React node_modules
+frontend/node_modules/
+
+# Test cache
+*.log
+
+# Hardhat local chain data (optional)
+hardhat-network.json

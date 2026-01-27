@@ -7,24 +7,32 @@ describe("VestingToken", function () {
   beforeEach(async function () {
     VestingToken = await ethers.getContractFactory("VestingToken");
     [owner, addr1, addr2] = await ethers.getSigners();
-    const initialSupply = ethers.utils.parseEther("1000000");
+
+    const initialSupply = ethers.parseEther("1000000");
     vestingToken = await VestingToken.deploy(initialSupply);
-    await vestingToken.deployed();
+    await vestingToken.waitForDeployment();
   });
 
   it("Should assign the total supply to the owner", async function () {
     const ownerBalance = await vestingToken.balanceOf(owner.address);
-    expect(await vestingToken.totalSupply()).to.equal(ownerBalance);
+    const totalSupply = await vestingToken.totalSupply();
+    expect(totalSupply).to.equal(ownerBalance);
   });
 
   it("Should allow owner to mint additional tokens", async function () {
-    const mintAmount = ethers.utils.parseEther("1000");
+    const mintAmount = ethers.parseEther("1000");
+
     await vestingToken.mint(addr1.address, mintAmount);
-    expect(await vestingToken.balanceOf(addr1.address)).to.equal(mintAmount);
+
+    const balance = await vestingToken.balanceOf(addr1.address);
+    expect(balance).to.equal(mintAmount);
   });
 
   it("Should not allow non-owner to mint tokens", async function () {
-    const mintAmount = ethers.utils.parseEther("1000");
-    await expect(vestingToken.connect(addr1).mint(addr2.address, mintAmount)).to.be.revertedWith("Ownable: caller is not the owner");
+    const mintAmount = ethers.parseEther("1000");
+
+    await expect(
+      vestingToken.connect(addr1).mint(addr2.address, mintAmount)
+    ).to.be.revertedWithCustomError(vestingToken, "OwnableUnauthorizedAccount");
   });
 });
